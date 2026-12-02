@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Find a comfortable place to stay near Rongo University. Compare student-friendly hostels and send a booking request."
+    />
+    <meta name="theme-color" content="#f7f7f2" />
+    <title>Rongo University Student Hostel Finder | RongoStay</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="university-brand" href="#" aria-label="Rongo University hostel finder home">
+        <img src="assets/rongo-university-logo.jpg" alt="Rongo University" />
+        <span>INDEPENDENT STUDENT ACCOMMODATION FINDER</span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="#stays">Find a stay</a>
+        <a class="nav-link" href="#how-it-works">How it works</a>
+      </nav>
+      <span class="host-link">Host listings soon</span>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-content">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR CAMPUS, YOUR COMFORT</div>
+          <h1>Find your place<br />to <span>belong.</span></h1>
+          <p class="hero-copy">Explore property names around Rongo University. Confirm the details directly with each host.</p>
+          <form class="search-panel" id="search-form">
+            <label class="search-field location-field" for="location">
+              <span class="field-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M19 10.1c0 5-7 11-7 11s-7-6-7-11a7 7 0 1 1 14 0Z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.3" stroke="currentColor" stroke-width="1.8"/></svg>
+              </span>
+              <span class="field-content">
+                <span class="field-label">WHERE</span>
+                <input id="location" type="search" placeholder="Rongo University" autocomplete="off" />
+              </span>
+            </label>
+            <span class="search-divider" aria-hidden="true"></span>
+            <label class="search-field" for="check-in">
+              <span class="field-icon calendar-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="6" width="16" height="14" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M8 4v4m8-4v4M4 10h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              </span>
+              <span class="field-content">
+                <span class="field-label">MOVE-IN</span>
+                <input id="check-in" type="date" aria-label="Move-in date" />
+              </span>
+            </label>
+            <span class="search-divider" aria-hidden="true"></span>
+            <label class="search-field" for="budget">
+              <span class="field-icon price-icon" aria-hidden="true">KSh</span>
+              <span class="field-content">
+                <span class="field-label">MONTHLY RENT</span>
+                <select id="budget" aria-label="Monthly rent status">
+                  <option value="any" selected>Prices to be confirmed</option>
+                </select>
+              </span>
+            </label>
+            <button class="search-button" type="submit" aria-label="Search stays">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <span>Search stays</span>
+            </button>
+          </form>
+          <div class="hero-note">
+            <span>Student housing guide for Rongo University</span>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="A welcoming student home">
+          <div class="hero-image"></div>
+          <div class="image-note">
+            <span class="image-note-icon" aria-hidden="true">✳</span>
+            <span><strong>Settle in.</strong><small>Campus life starts here.</small></span>
+          </div>
+          <div class="hero-caption"><span></span> RONGO, MIGORI COUNTY</div>
+        </div>
+        <div class="hero-scribble" aria-hidden="true">a good place<br />to grow <span>↗</span></div>
+      </section>
+
+      <section class="trust-strip" aria-label="RongoStay listing information">
+        <div><span class="trust-icon" aria-hidden="true">⌖</span><span>Rongo focus</span><small>Names supplied for your search</small></div>
+        <div><span class="trust-icon" aria-hidden="true">♡</span><span>Verify with hosts</span><small>Check details before booking</small></div>
+        <div><span class="trust-icon" aria-hidden="true">☷</span><span>Rent to confirm</span><small>Ask about current prices</small></div>
+        <div><span class="trust-icon" aria-hidden="true">✦</span><span>Pay safely</span><small>Confirm the property first</small></div>
+      </section>
+
+      <section class="stays-section" id="stays">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow section-eyebrow"><span class="eyebrow-dot"></span> AROUND RONGO UNIVERSITY</div>
+            <h2>Spaces to make <span>your own.</span></h2>
+            <p class="section-subtitle">University-listed residences and private hostel names for your Rongo search.</p>
+          </div>
+          <label class="sort-control" for="sort-by">
+            <span>Sort by</span>
+            <select id="sort-by">
+              <option value="recommended">Recommended</option>
+            </select>
+          </label>
+        </div>
+        <div class="filter-row" aria-label="Listing information">
+          <button class="filter-chip selected" type="button" data-filter="all">All stays <span class="chip-count" id="all-count">0</span></button>
+          <span class="filter-chip pending-chip">Room types to be confirmed</span>
+          <span class="filter-location"><span aria-hidden="true">⌖</span> Rongo University area</span>
+        </div>
+        <div class="listing-grid" id="listing-grid" aria-live="polite"></div>
+        <div class="empty-state" id="empty-state" hidden>
+          <span class="empty-icon" aria-hidden="true">⌕</span>
+          <h3>No places found just yet</h3>
+          <p>Try another search term or view all listed properties.</p>
+          <button class="text-button" type="button" id="clear-filters">Clear search <span aria-hidden="true">→</span></button>
+        </div>
+        <p class="demo-notice"><span aria-hidden="true">ⓘ</span> Campus residence names are from the <a href="https://www.rongovarsity.ac.ke/hostel-and-catering/" target="_blank" rel="noopener noreferrer">Rongo University hostel list</a>; private hostel names were supplied by the user and are unverified. Photos are illustrative, not of the listed properties. Confirm availability, address, and rent before booking.</p>
+      </section>
+
+      <section class="how-section" id="how-it-works">
+        <div class="how-intro">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> SIMPLE AS THAT</div>
+          <h2>Your next chapter,<br />in <span>three steps.</span></h2>
+          <p>Find a spot that feels right. Getting settled should be the easy part.</p>
+        </div>
+        <div class="steps">
+          <article class="step-card"><span class="step-number">01</span><span class="step-icon" aria-hidden="true">⌕</span><h3>Explore the names</h3><p>Check which hostels are relevant to you, then confirm their current details.</p></article>
+          <article class="step-card"><span class="step-number">02</span><span class="step-icon" aria-hidden="true">↗</span><h3>Contact the host</h3><p>Ask directly about room availability, current rent, and booking terms.</p></article>
+          <article class="step-card"><span class="step-number">03</span><span class="step-icon" aria-hidden="true">♡</span><h3>Get settled in</h3><p>Confirm the details directly with the host and make your new space home.</p></article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="#" aria-label="RongoStay home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M5 15.2 16 6l11 9.2v11.3H5V15.2Z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M12 26.5v-8h8v8M10 14h.01M16 14h.01M22 14h.01" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span><span>rongo<span class="brand-light">stay</span></span></a>
+      <span class="footer-copy">Independent project, not an official Rongo University service. Hostel details and payment terms must be verified directly.</span>
+      <span class="footer-contact">Host contact details pending</span>
+    </footer>
+
+    <dialog class="booking-dialog" id="booking-dialog" aria-labelledby="dialog-title">
+      <button class="dialog-close" id="dialog-close" type="button" aria-label="Close booking form">×</button>
+      <div id="booking-content">
+        <div class="dialog-eyebrow"><span class="eyebrow-dot"></span> YOUR NEXT STEP</div>
+        <h2 id="dialog-title">Enquire about<br /><span>a stay.</span></h2>
+        <p class="dialog-description">This demo does not contact the hostel. Verify the property, availability, rent, and payment details with the host before paying.</p>
+        <div class="selected-stay" id="selected-stay"></div>
+        <form id="booking-form">
+          <input id="booking-listing-id" type="hidden" />
+          <div class="form-row">
+            <label for="guest-name">Your name<input id="guest-name" name="name" type="text" placeholder="e.g. Akinyi Otieno" required minlength="2" autocomplete="name" /></label>
+            <label for="guest-phone">Phone number<input id="guest-phone" name="phone" type="tel" placeholder="+254 7XX XXX XXX" required pattern="(?:\+?254|0)?[17][0-9]{8}" title="Enter a valid Kenyan mobile number" autocomplete="tel" /></label>
+          </div>
+          <label for="guest-email">Email address <span class="optional-label">Optional</span><input id="guest-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" /></label>
+          <label for="booking-date">Preferred move-in date<input id="booking-date" name="moveIn" type="date" required /></label>
+          <button class="submit-request" type="submit">Save demo enquiry <span aria-hidden="true">→</span></button>
+          <p class="form-privacy">This demo does not take payment or confirm a reservation.</p>
+        </form>
+      </div>
+      <div class="request-success" id="request-success" hidden>
+        <span class="success-icon" aria-hidden="true">✓</span>
+        <div class="dialog-eyebrow"><span class="eyebrow-dot"></span> DEMO ENQUIRY SAVED</div>
+        <h2>That's a great<br /><span>start.</span></h2>
+        <p>Your request is saved on this device for this demo. No message has been sent to the property.</p>
+        <div class="success-reference" id="success-reference"></div>
+        <button class="submit-request" id="done-button" type="button">Back to stays</button>
+      </div>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
